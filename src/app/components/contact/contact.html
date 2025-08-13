@@ -1,0 +1,68 @@
+<div class="contact-container contact-modern">
+  <div class="contact-header">
+    <h2 class="section-title">Ready to Get Started?</h2>
+    <p class="section-subtitle">Let's discuss your project and see how we can help you achieve your goals.</p>
+  </div>
+
+  <form class="contact-card" [formGroup]="contactForm" (ngSubmit)="onSubmit()">
+    <div class="row two-col">
+      <div class="form-group">
+        <label for="firstName">First Name *</label>
+        <input id="firstName" type="text" formControlName="firstName" placeholder="Your first name" [class.error]="isFieldInvalid('firstName')" />
+        <div class="error-message" *ngIf="isFieldInvalid('firstName')">{{ getFieldError('firstName') }}</div>
+      </div>
+      <div class="form-group">
+        <label for="lastName">Last Name *</label>
+        <input id="lastName" type="text" formControlName="lastName" placeholder="Your last name" [class.error]="isFieldInvalid('lastName')" />
+        <div class="error-message" *ngIf="isFieldInvalid('lastName')">{{ getFieldError('lastName') }}</div>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="form-group">
+        <label for="email">Email *</label>
+        <input id="email" type="email" formControlName="email" placeholder="your@email.com" [class.error]="isFieldInvalid('email')" />
+        <div class="error-message" *ngIf="isFieldInvalid('email')">{{ getFieldError('email') }}</div>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="form-group">
+        <label for="service">What are you interested in? *</label>
+        <select id="service" formControlName="service" required [class.placeholder]="contactForm.get('service')?.value === ''" [class.error]="isFieldInvalid('service')">
+          <option value="" disabled>Select a service</option>
+          <option *ngFor="let s of services" [value]="s">{{ s }}</option>
+        </select>
+        <div class="error-message" *ngIf="isFieldInvalid('service')">{{ getFieldError('service') }}</div>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="form-group">
+        <label for="message">Tell me about your project *</label>
+        <textarea id="message" rows="6" formControlName="message" placeholder="What are your goals? What challenges are you facing? Any specific requirements or timeline?" [class.error]="isFieldInvalid('message')"></textarea>
+        <div class="error-message" *ngIf="isFieldInvalid('message')">{{ getFieldError('message') }}</div>
+      </div>
+    </div>
+
+    <button type="submit" class="submit-btn big" [disabled]="contactForm.invalid || isSubmitting">
+      <span *ngIf="!isSubmitting">SEND MY PROJECT DETAILS</span>
+      <span *ngIf="isSubmitting">Sending...</span>
+      <i class="fas fa-arrow-right-long" aria-hidden="true"></i>
+    </button>
+
+    <div class="disclaimer">
+      <span><i class="fas fa-check"></i> Free consultation</span>
+      <span><i class="fas fa-bolt"></i> 24-hour response guaranteed</span>
+      <span><i class="fas fa-lock"></i> Your information is secure</span>
+    </div>
+  </form>
+
+  <div class="success-message" *ngIf="showSuccess" (click)="dismissSuccess()">
+    <div class="success-content" (click)="$event.stopPropagation()">
+      <i class="fas fa-check-circle"></i>
+      <h3>Message Sent Successfully!</h3>
+      <p>Thank you for reaching out. I'll get back to you soon!</p>
+    </div>
+  </div>
+</div>

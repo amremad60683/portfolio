@@ -1,0 +1,91 @@
+<section class="projects" id="projects">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title">Featured Projects</h2>
+      <p class="section-subtitle">High‑impact work focusing on performance, UX, and clean architecture</p>
+    </div>
+
+    <!-- Project Filters -->
+    <div class="project-filters" *ngIf="showFilters" role="tablist" aria-label="Project categories">
+      <button 
+        class="filter-btn" role="tab" [attr.aria-selected]="activeFilter === 'all'"
+        [class.active]="activeFilter === 'all'"
+        (click)="filterProjects('all')">
+        All <span class="count">{{categoryCounts.all}}</span>
+      </button>
+      <button 
+        class="filter-btn" role="tab" [attr.aria-selected]="activeFilter === 'frontend'"
+        [class.active]="activeFilter === 'frontend'"
+        (click)="filterProjects('frontend')">
+        Frontend <span class="count">{{categoryCounts.frontend}}</span>
+      </button>
+      <button 
+        class="filter-btn" role="tab" [attr.aria-selected]="activeFilter === 'backend'"
+        [class.active]="activeFilter === 'backend'"
+        (click)="filterProjects('backend')">
+        Backend <span class="count">{{categoryCounts.backend}}</span>
+      </button>
+      <button 
+        class="filter-btn" role="tab" [attr.aria-selected]="activeFilter === 'fullstack'"
+        [class.active]="activeFilter === 'fullstack'"
+        (click)="filterProjects('fullstack')">
+        Full Stack <span class="count">{{categoryCounts.fullstack}}</span>
+      </button>
+    </div>
+
+    <!-- Projects Grid (Service-style cards) -->
+    <div class="projects-grid">
+      <div 
+        class="project-card service-card" 
+        *ngFor="let project of filteredProjects; trackBy: trackByProject"
+        [class.animate-in]="project.visible"
+        [class.is-clickable]="project.websiteUrl || project.liveUrl || project.githubUrl"
+        (click)="openProject(project)"
+        [attr.data-project-id]="project.id">
+
+        <div class="card-head">
+          <div class="glass-bar">
+            <div class="icon-badge">
+              <i class="fas" [ngClass]="project.icon || (project.category==='frontend' ? 'fa-globe' : (project.category==='backend' ? 'fa-database' : 'fa-layer-group'))"></i>
+            </div>
+          </div>
+        </div>
+        
+        <div class="card-body">
+          <div class="project-cover" [class.loaded]="project.imageLoaded">
+            <img [src]="project.image || fallbackImage" (load)="onImageLoad(project)" (error)="onImageError($event, project)" alt="{{project.title}} cover" />
+            <div class="cover-overlay">
+              <span class="view-text">View project</span>
+            </div>
+          </div>
+          <app-hover-card placement="top">
+            <span hoverTrigger class="project-title">{{ project.title }}</span>
+            <div>
+              <div class="hc-title">{{ project.title }}</div>
+              <div class="hc-sub">Technologies</div>
+              <div class="hc-tags">
+                <span class="hc-tag" *ngFor="let t of project.technologies">{{ t }}</span>
+              </div>
+              <ul class="hc-list" *ngIf="project.features?.length">
+                <li *ngFor="let f of project.features">{{ f }}</li>
+              </ul>
+            </div>
+          </app-hover-card>
+          <p class="project-description">{{ project.description }}</p>
+
+          <ul class="feature-list" *ngIf="project.features?.length">
+            <li *ngFor="let f of project.features">
+              <i class="fas fa-arrow-right"></i>
+              <span>{{ f }}</span>
+            </li>
+          </ul>
+
+          <a class="learn-more" [href]="project.websiteUrl || project.liveUrl || project.githubUrl" target="_blank" rel="noopener" (click)="$event.stopPropagation()">
+            Learn More <i class="fas fa-arrow-right-long"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>

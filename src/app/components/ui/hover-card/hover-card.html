@@ -1,0 +1,10 @@
+<div class="hover-card" [class.open]="isOpen" [attr.data-placement]="placement" (mouseenter)="onEnter()" (mouseleave)="onLeave()">
+  <div class="hover-card__trigger">
+    <ng-content select="[hoverTrigger]"></ng-content>
+  </div>
+  <div class="hover-card__panel" *ngIf="isOpen">
+    <ng-content></ng-content>
+  </div>
+</div>
+
+

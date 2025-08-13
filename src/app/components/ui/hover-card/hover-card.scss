@@ -1,0 +1,36 @@
+.hover-card {
+  position: relative;
+  display: inline-block;
+}
+
+.hover-card__panel {
+  position: absolute;
+  min-width: 240px;
+  max-width: 320px;
+  padding: .75rem .9rem;
+  border-radius: 12px;
+  background: rgba(20, 20, 28, 0.9);
+  color: var(--text-white, #fff);
+  border: 1px solid rgba(255,255,255,0.08);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.35);
+  z-index: 50;
+  transform-origin: top center;
+  animation: hc-fade .16s ease-out;
+}
+
+[data-theme="light"] .hover-card__panel {
+  background: rgba(255,255,255,0.98);
+  color: #111;
+}
+
+.hover-card[data-placement="top"] .hover-card__panel { bottom: calc(100% + 8px); left: 50%; transform: translateX(-50%); }
+.hover-card[data-placement="bottom"] .hover-card__panel { top: calc(100% + 8px); left: 50%; transform: translateX(-50%); }
+.hover-card[data-placement="left"] .hover-card__panel { right: calc(100% + 8px); top: 50%; transform: translateY(-50%); }
+.hover-card[data-placement="right"] .hover-card__panel { left: calc(100% + 8px); top: 50%; transform: translateY(-50%); }
+
+@keyframes hc-fade {
+  from { opacity: 0; transform: translateY(4px) scale(.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+

@@ -1,0 +1,36 @@
+<nav class="navbar" [class.scrolled]="isScrolled()">
+  <div class="container">
+    <div class="nav-brand">
+      <a href="#home" class="brand-link">
+        <span class="brand-text">Amr Emad</span>
+        <span class="brand-subtitle">Developer</span>
+      </a>
+    </div>
+    
+    <div class="nav-menu" [class.active]="isMenuOpen()">
+      <!-- <a href="#home" class="nav-link" (click)="scrollToSection('home')" [class.active]="activeSection() === 'home'">Home</a> -->
+      <!-- <a href="#about" class="nav-link" (click)="scrollToSection('about')" [class.active]="activeSection() === 'about'">About</a> -->
+      <!-- <a href="#skills" class="nav-link" (click)="scrollToSection('skills')" [class.active]="activeSection() === 'skills'">Skills</a> -->
+      <!-- <a href="#projects" class="nav-link" (click)="scrollToSection('projects')" [class.active]="activeSection() === 'projects'">Projects</a> -->
+      <!-- <a href="#education" class="nav-link" (click)="scrollToSection('education')" [class.active]="activeSection() === 'education'">Education</a> -->
+      <!-- <a href="#contact" class="nav-link" (click)="scrollToSection('contact')" [class.active]="activeSection() === 'contact'">Contact</a> -->
+    </div>
+    
+    <div class="nav-actions">
+      <button class="theme-toggle" (click)="toggleTheme()" [attr.aria-label]="isDarkTheme() ? 'Switch to light mode' : 'Switch to dark mode'">
+        <svg *ngIf="!isDarkTheme()" class="theme-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/>
+        </svg>
+        <svg *ngIf="isDarkTheme()" class="theme-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/>
+        </svg>
+      </button>
+      
+      <button class="mobile-menu-toggle" (click)="toggleMenu()" [attr.aria-label]="isMenuOpen() ? 'Close menu' : 'Open menu'">
+        <span class="hamburger-line" [class.active]="isMenuOpen()"></span>
+        <span class="hamburger-line" [class.active]="isMenuOpen()"></span>
+        <span class="hamburger-line" [class.active]="isMenuOpen()"></span>
+      </button>
+    </div>
+  </div>
+</nav>

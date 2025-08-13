@@ -1,0 +1,177 @@
+/* App-specific styles */
+
+/* Main content */
+.main-content {
+    min-height: 100vh;
+}
+
+/* Global 3D wrapper */
+.site-3d { transform-style: flat; }
+
+/* Section styles */
+section {
+    padding: 80px 0;
+    position: relative;
+    will-change: transform, opacity;
+}
+
+/* Glassmorphism */
+.glass {
+    background: var(--glass-bg);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--glass-border);
+    border-radius: 16px;
+}
+
+/* Professional reveal animations */
+.reveal-left,
+.reveal-right {
+    opacity: 0;
+    transform: translate3d(0, 30px, 0);
+}
+
+.reveal-up {
+    opacity: 0;
+    transform: translate3d(0, 40px, 0);
+}
+
+.reveal-zoom {
+    opacity: 0;
+    transform: scale(0.96);
+}
+
+.reveal-left.in-view,
+.reveal-right.in-view {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    animation: slideBounce 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.reveal-up.in-view {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    animation: riseBounce 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.reveal-zoom.in-view {
+    opacity: 1;
+    transform: scale(1);
+    animation: zoomInSoft 0.7s ease-out both;
+}
+
+.reveal-left.in-view {
+    animation-name: slideLeftBounce;
+}
+
+.reveal-right.in-view {
+    animation-name: slideRightBounce;
+}
+
+@keyframes slideLeftBounce {
+    0% {
+        opacity: 0;
+        transform: translate3d(-60px, 20px, 0) scale(0.98);
+    }
+
+    60% {
+        opacity: 1;
+        transform: translate3d(8px, -2px, 0) scale(1.01);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translate3d(0, 0, 0) scale(1);
+    }
+}
+
+@keyframes slideRightBounce {
+    0% {
+        opacity: 0;
+        transform: translate3d(60px, 20px, 0) scale(0.98);
+    }
+
+    60% {
+        opacity: 1;
+        transform: translate3d(-8px, -2px, 0) scale(1.01);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translate3d(0, 0, 0) scale(1);
+    }
+}
+
+@keyframes riseBounce {
+    0% {
+        opacity: 0;
+        transform: translate3d(0, 40px, 0) scale(0.98);
+    }
+
+    60% {
+        opacity: 1;
+        transform: translate3d(0, -4px, 0) scale(1.01);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translate3d(0, 0, 0) scale(1);
+    }
+}
+
+@keyframes zoomInSoft {
+    0% {
+        opacity: 0;
+        transform: scale(0.96);
+    }
+
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    section {
+        padding: 60px 0;
+    }
+}
+
+/* Custom cursor (desktop only) */
+@media (pointer: fine) {
+    body {
+        cursor: none;
+    }
+
+    .cursor-dot,
+    .cursor-ring {
+        position: fixed;
+        top: 0;
+        left: 0;
+        pointer-events: none;
+        z-index: 9999;
+        transform: translate3d(-100px, -100px, 0);
+    }
+
+    .cursor-dot {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: var(--primary-color);
+    }
+
+    .cursor-ring {
+        width: 28px;
+        height: 28px;
+        margin-left: -11px;
+        margin-top: -11px;
+        border-radius: 50%;
+        border: 2px solid var(--primary-color);
+        background: transparent;
+        transition: transform 0.2s ease-out;
+    }
+
+    body.cursor-active .cursor-ring {
+        transform: scale(1.1);
+    }
+}

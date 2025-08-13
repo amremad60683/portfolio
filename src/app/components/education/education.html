@@ -1,0 +1,53 @@
+<section class="education" id="education">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title">Education & Certificates</h2>
+      <p class="section-subtitle">My academic journey and professional certifications</p>
+    </div>
+
+    <!-- Education Timeline -->
+    <div class="education-timeline">
+      <div class="timeline-item" *ngFor="let education of educationHistory; trackBy: trackByEducation">
+        <div class="timeline-content">
+          <div class="timeline-dot"></div>
+          
+          <div class="education-header">
+            <h3 class="education-title">{{ education.degree }}</h3>
+            <p class="education-institution">{{ education.institution }}</p>
+            <div class="education-period">
+              <i class="fas fa-calendar-alt"></i>
+              <span>{{ education.period }}</span>
+            </div>
+          </div>
+
+          <p class="education-description">{{ education.description }}</p>
+
+          <ul class="education-achievements" *ngIf="education.achievements?.length">
+            <li *ngFor="let achievement of education.achievements">{{ achievement }}</li>
+          </ul>
+
+          <div class="education-gpa" *ngIf="education.gpa">
+            <div class="gpa-label">GPA</div>
+            <div class="gpa-value">{{ education.gpa }}</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Certificates Section -->
+    <div class="certificates-section">
+      <h3 class="certificates-title">Professional Certifications</h3>
+      
+      <div class="certificates-grid">
+        <div class="certificate-card" *ngFor="let certificate of certificates; trackBy: trackByCertificate">
+          <div class="certificate-icon">
+            <i class="fas fa-certificate"></i>
+          </div>
+          <h4 class="certificate-title">{{ certificate.title }}</h4>
+          <p class="certificate-issuer">{{ certificate.issuer }}</p>
+          <p class="certificate-date">{{ certificate.date }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
